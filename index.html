@@ -88,6 +88,8 @@ select{
 </div>
 
 <script>
+ const API_URL = "https://api-inference.huggingface.co/models/akhaliq/Real-ESRGAN";
+const API_KEY = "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
 let selectedFile=null;
 
 document.getElementById("file").onchange=function(){
@@ -112,15 +114,7 @@ document.getElementById("file").onchange=function(){
  document.getElementById("status").innerText=
  "File berhasil dipilih: "+selectedFile.name;
  document.getElementById("download").style.display="none";
-};
 
-function processMedia(){
- if(!selectedFile){
-  alert("Pilih foto atau video terlebih dahulu!");
-  return;
- }
-
- document.getElementById("status").innerText=
  "Fitur AI belum terhubung. Silakan hubungkan mesin pemrosesan AI.";
 }
 </script>
