@@ -5,6 +5,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>HD IN AI</title>
+
 <style>
 *{box-sizing:border-box}
 body{
@@ -14,9 +15,7 @@ body{
 header{font-size:27px;font-weight:bold}
 header span{color:#987aff}
 .sub{color:#aaa;margin-top:8px}
-.container{
- max-width:550px;margin:35px auto;
-}
+.container{max-width:550px;margin:35px auto}
 .upload{
  border:2px dashed #7161b5;
  border-radius:20px;padding:35px 15px;
@@ -25,16 +24,11 @@ header span{color:#987aff}
 }
 .upload .icon{font-size:48px}
 button{
- border:0;border-radius:12px;
- padding:14px;background:#8b70ff;
- color:white;font-weight:bold;font-size:15px;
- cursor:pointer;
+ border:0;border-radius:12px;padding:14px;
+ background:#8b70ff;color:white;
+ font-weight:bold;font-size:15px;cursor:pointer;
 }
-select{
- width:100%;padding:15px;
- background:#242537;color:white;
- border:1px solid #444;border-radius:12px;
-}
+button:disabled{opacity:.5}
 .preview{
  width:100%;max-height:350px;
  object-fit:contain;border-radius:15px;
@@ -46,76 +40,144 @@ select{
  border-radius:18px;margin-top:20px;
 }
 #status{color:#aaa;font-size:13px;margin-top:15px}
+#download{
+ display:none;color:#a993ff;
+ margin-top:15px;text-decoration:none;
+}
 </style>
 </head>
+
 <body>
 
 <header>HD <span>IN AI</span></header>
-<div class="sub">Jernihkan foto dan video kamu.</div>
+<div class="sub">Jernihkan foto kamu dengan AI.</div>
 
 <div class="container">
 
 <div class="upload" onclick="document.getElementById('file').click()">
  <div class="icon">✨</div>
- <h3>Upload Foto / Video</h3>
- <p style="color:#aaa">Pilih media dari galeri HP kamu</p>
- <button>Pilih File</button>
+ <h3>Upload Foto</h3>
+ <p style="color:#aaa">Pilih foto dari galeri HP kamu</p>
+ <button type="button">Pilih File</button>
 </div>
 
-<input type="file" id="file" accept="image/*,video/*" hidden>
+<input type="file" id="file" accept="image/*" hidden>
 
 <img id="img" class="preview">
-<video id="vid" class="preview" controls></video>
 
 <div class="result">
  <h3>Pilih kualitas</h3>
+
  <select id="quality">
   <option value="720">HD 720p</option>
   <option value="1080">Full HD 1080p</option>
   <option value="2160">4K Ultra HD</option>
  </select>
 
- <button class="full" onclick="processMedia()">
+ <button class="full" id="process" onclick="processMedia()">
  ✨ JERNIHKAN SEKARANG
  </button>
 
  <p id="status">Belum ada proses.</p>
- <a id="download" style="display:none;color:#a993ff">
- Download hasil
+
+ <a id="download" download="HD-IN-AI.png">
+ ⬇ Download hasil foto
  </a>
 </div>
 
 </div>
 
 <script>
- const API_URL = "https://api-inference.huggingface.co/models/akhaliq/Real-ESRGAN";
-const API_KEY = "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
-let selectedFile=null;
+const API_URL = "https://jernihkan-ai.gwkece178.workers.dev/";
 
-document.getElementById("file").onchange=function(){
- selectedFile=this.files[0];
- if(!selectedFile)return;
+let selectedFile = null;
+let resultURL = null;
 
- let url=URL.createObjectURL(selectedFile);
- let img=document.getElementById("img");
- let vid=document.getElementById("vid");
+const fileInput = document.getElementById("file");
+const img = document.getElementById("img");
+const statusText = document.getElementById("status");
+const processBtn = document.getElementById("process");
+const download = document.getElementById("download");
 
- img.style.display="none";
- vid.style.display="none";
+fileInput.onchange = function(){
+ selectedFile = this.files[0];
 
- if(selectedFile.type.startsWith("image/")){
-  img.src=url;
-  img.style.display="block";
- }else if(selectedFile.type.startsWith("video/")){
-  vid.src=url;
-  vid.style.display="block";
+ if(!selectedFile) return;
+
+ if(!selectedFile.type.startsWith("image/")){
+  statusText.innerText = "Pilih file gambar.";
+  return;
  }
 
- document.getElementById("status").innerText=
- "File berhasil dipilih: "+selectedFile.name;
- document.getElementById("download").style.display="none";
+ img.src = URL.createObjectURL(selectedFile);
+ img.style.display = "block";
 
- "Fitur AI belum terhubung. Silakan hubungkan mesin pemrosesan AI.";
+ download.style.display = "none";
+
+ if(resultURL){
+  URL.revokeObjectURL(resultURL);
+  resultURL = null;
+ }
+
+ statusText.innerText = "Foto berhasil dipilih!";
+};
+
+async function processMedia(){
+
+ if(!selectedFile){
+  statusText.innerText = "Silakan pilih foto dahulu!";
+  return;
+ }
+
+ processBtn.disabled = true;
+ processBtn.innerText = "⏳ MEMPROSES...";
+
+ statusText.innerText = "Menghubungkan ke AI...";
+
+ try{
+
+  const response = await fetch(API_URL,{
+   method:"POST",
+   headers:{
+    "Content-Type": selectedFile.type
+   },
+   body:selectedFile
+  });
+
+  if(!response.ok){
+   const error = await response.text();
+   throw new Error(error || "AI gagal memproses foto.");
+  }
+
+  const type = response.headers.get("Content-Type") || "";
+
+  if(!type.startsWith("image/")){
+   throw new Error("Server belum mengirim hasil gambar. Periksa konfigurasi AI.");
+  }
+
+  const blob = await response.blob();
+
+  if(resultURL) URL.revokeObjectURL(resultURL);
+
+  resultURL = URL.createObjectURL(blob);
+
+  img.src = resultURL;
+
+  download.href = resultURL;
+  download.style.display = "block";
+
+  statusText.innerText = "Foto berhasil diproses!";
+
+ }catch(error){
+
+  statusText.innerText = "Gagal: " + error.message;
+
+ }finally{
+
+  processBtn.disabled = false;
+  processBtn.innerText = "✨ JERNIHKAN SEKARANG";
+
+ }
 }
 </script>
 
