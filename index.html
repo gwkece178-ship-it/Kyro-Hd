@@ -1,110 +1,129 @@
+
 <!DOCTYPE html>
 <html lang="id">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#10131d">
-<title>PIXORA — Free Photos & Videos</title>
+<title>HD IN AI</title>
 <style>
-:root{color-scheme:dark;--bg:#10131d;--panel:#191e2b;--muted:#9ba5b8;--accent:#8b7cff;--line:#2a3142}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#f5f6fb;font-family:Inter,system-ui,Arial,sans-serif}
-header{padding:22px 18px 18px;max-width:1100px;margin:auto}
-.brand{font-size:25px;font-weight:850;letter-spacing:1.5px}.brand span{color:var(--accent)}
-.tagline{color:var(--muted);font-size:13px;margin-top:5px}
-main{max-width:1100px;margin:auto;padding:0 18px 40px}
-.hero{background:linear-gradient(135deg,#28234e,#1b2940);border:1px solid #39365f;border-radius:22px;padding:24px 20px;margin:10px 0 20px}
-h1{font-size:clamp(24px,5vw,38px);line-height:1.12;margin:0 0 9px}.hero p{color:#c5c9dc;margin:0 0 18px;font-size:14px}
-.search{display:flex;gap:8px;background:#fff;padding:6px;border-radius:13px}
-.search input{min-width:0;flex:1;border:0;outline:0;padding:10px;color:#171923;font-size:15px;background:transparent}
-button{border:0;border-radius:10px;background:var(--accent);color:white;font-weight:700;padding:11px 16px;cursor:pointer}
-.filters{display:flex;gap:8px;margin:16px 0;flex-wrap:wrap}
-.filters button{background:var(--panel);border:1px solid var(--line);color:#d9deeb;padding:9px 14px}
-.filters button.active{background:#302b5b;border-color:var(--accent);color:white}
-.status{color:var(--muted);font-size:13px;margin:12px 2px}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(155px,1fr));gap:13px}
-.item{background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden;min-width:0}
-.thumb{width:100%;height:155px;object-fit:cover;background:#252b3b;display:block}
-.item-info{padding:10px}.item-title{font-size:12px;line-height:1.4;min-height:34px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.item-actions{display:flex;gap:7px;margin-top:9px}.item-actions a,.item-actions button{flex:1;text-align:center;text-decoration:none;font-size:12px;padding:8px 5px;border-radius:8px}
-.open{background:#30384a;color:white}.save{background:var(--accent);color:white}
-.empty{padding:30px 16px;text-align:center;border:1px dashed #3b4356;border-radius:15px;color:var(--muted);grid-column:1/-1}
-footer{max-width:1100px;margin:auto;padding:0 18px 30px;color:var(--muted);font-size:12px;line-height:1.6}
-a{color:#b9b0ff}
-@media(min-width:700px){.hero{padding:34px}.thumb{height:190px}.grid{grid-template-columns:repeat(auto-fill,minmax(200px,1fr))}}
+*{box-sizing:border-box}
+body{
+ margin:0;background:#10111b;color:white;
+ font-family:Arial,sans-serif;padding:22px;
+}
+header{font-size:27px;font-weight:bold}
+header span{color:#987aff}
+.sub{color:#aaa;margin-top:8px}
+.container{
+ max-width:550px;margin:35px auto;
+}
+.upload{
+ border:2px dashed #7161b5;
+ border-radius:20px;padding:35px 15px;
+ text-align:center;background:#1b1c2c;
+ cursor:pointer;
+}
+.upload .icon{font-size:48px}
+button{
+ border:0;border-radius:12px;
+ padding:14px;background:#8b70ff;
+ color:white;font-weight:bold;font-size:15px;
+ cursor:pointer;
+}
+select{
+ width:100%;padding:15px;
+ background:#242537;color:white;
+ border:1px solid #444;border-radius:12px;
+}
+.preview{
+ width:100%;max-height:350px;
+ object-fit:contain;border-radius:15px;
+ margin-top:15px;display:none;
+}
+.full{width:100%;margin-top:15px}
+.result{
+ background:#1b1c2c;padding:20px;
+ border-radius:18px;margin-top:20px;
+}
+#status{color:#aaa;font-size:13px;margin-top:15px}
 </style>
 </head>
 <body>
-<header>
-  <div class="brand">PIX<span>ORA</span></div>
-  <div class="tagline">Temukan inspirasi. Lihat. Simpan.</div>
-</header>
-<main>
-  <section class="hero">
-    <h1>Jelajahi dunia<br>melalui media.</h1>
-    <p>Cari foto dan video gratis dari koleksi media NASA.</p>
-    <form class="search" id="searchForm">
-      <input id="query" type="search" placeholder="Cari planet, alam, luar angkasa..." aria-label="Kata pencarian" required>
-      <button type="submit">Cari</button>
-    </form>
-  </section>
-  <div class="filters" aria-label="Jenis media">
-    <button type="button" class="active" data-type="all">Semua</button>
-    <button type="button" data-type="image">Foto</button>
-    <button type="button" data-type="video">Video</button>
-  </div>
-  <div class="status" id="status">Contoh pencarian: Earth, Moon, Mars, galaxy.</div>
-  <section class="grid" id="results">
-    <div class="empty">Ketik kata pencarian untuk menemukan foto atau video.</div>
-  </section>
-</main>
-<footer>
-  Media dicari melalui NASA Image and Video Library API. Ketersediaan unduhan dan hak penggunaan dapat berbeda menurut item; periksa keterangan sumber sebelum menggunakan ulang. PIXORA bukan situs resmi NASA.
-</footer>
+
+<header>HD <span>IN AI</span></header>
+<div class="sub">Jernihkan foto dan video kamu.</div>
+
+<div class="container">
+
+<div class="upload" onclick="document.getElementById('file').click()">
+ <div class="icon">✨</div>
+ <h3>Upload Foto / Video</h3>
+ <p style="color:#aaa">Pilih media dari galeri HP kamu</p>
+ <button>Pilih File</button>
+</div>
+
+<input type="file" id="file" accept="image/*,video/*" hidden>
+
+<img id="img" class="preview">
+<video id="vid" class="preview" controls></video>
+
+<div class="result">
+ <h3>Pilih kualitas</h3>
+ <select id="quality">
+  <option value="720">HD 720p</option>
+  <option value="1080">Full HD 1080p</option>
+  <option value="2160">4K Ultra HD</option>
+ </select>
+
+ <button class="full" onclick="processMedia()">
+ ✨ JERNIHKAN SEKARANG
+ </button>
+
+ <p id="status">Belum ada proses.</p>
+ <a id="download" style="display:none;color:#a993ff">
+ Download hasil
+ </a>
+</div>
+
+</div>
+
 <script>
-const form=document.getElementById('searchForm'),query=document.getElementById('query');
-const results=document.getElementById('results'),statusEl=document.getElementById('status');
-const filterButtons=[...document.querySelectorAll('[data-type]')];
-let currentType='all',lastItems=[];
-function esc(s){return String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
-function render(){
- const items=lastItems.filter(x=>currentType==='all'||x.type===currentType);
- if(!items.length){results.innerHTML='<div class="empty">Tidak ada hasil untuk filter ini. Coba kata pencarian lain.</div>';return;}
- results.innerHTML=items.map((x,i)=>`<article class="item">
-  ${x.type==='image'?`<img class="thumb" loading="lazy" src="${esc(x.thumb)}" alt="${esc(x.title)}">`:`<div class="thumb" style="display:grid;place-items:center;font-size:42px">▶️</div>`}
-  <div class="item-info"><div class="item-title">${esc(x.title)}</div>
-  <div class="item-actions"><a class="open" href="${esc(x.page)}" target="_blank" rel="noopener">Lihat</a>
-  <a class="save" href="${esc(x.asset)}" target="_blank" rel="noopener" download>Unduh</a></div></div>
- </article>`).join('');
+let selectedFile=null;
+
+document.getElementById("file").onchange=function(){
+ selectedFile=this.files[0];
+ if(!selectedFile)return;
+
+ let url=URL.createObjectURL(selectedFile);
+ let img=document.getElementById("img");
+ let vid=document.getElementById("vid");
+
+ img.style.display="none";
+ vid.style.display="none";
+
+ if(selectedFile.type.startsWith("image/")){
+  img.src=url;
+  img.style.display="block";
+ }else if(selectedFile.type.startsWith("video/")){
+  vid.src=url;
+  vid.style.display="block";
+ }
+
+ document.getElementById("status").innerText=
+ "File berhasil dipilih: "+selectedFile.name;
+ document.getElementById("download").style.display="none";
+};
+
+function processMedia(){
+ if(!selectedFile){
+  alert("Pilih foto atau video terlebih dahulu!");
+  return;
+ }
+
+ document.getElementById("status").innerText=
+ "Fitur AI belum terhubung. Silakan hubungkan mesin pemrosesan AI.";
 }
-async function search(){
- const q=query.value.trim();if(!q)return;
- statusEl.textContent='Sedang mencari media...';results.innerHTML='<div class="empty">Memuat hasil pencarian…</div>';
- try{
-  const url='https://images-api.nasa.gov/search?q='+encodeURIComponent(q)+'&media_type=image,video&page_size=60';
-  const response=await fetch(url);if(!response.ok)throw new Error('Permintaan gagal');
-  const data=await response.json();
-  const entries=data.collection?.items||[];
-  const items=await Promise.all(entries.map(async entry=>{
-    const d=entry.data?.[0];if(!d)return null;
-    const type=d.media_type;if(type!=='image'&&type!=='video')return null;
-    let asset=entry.links?.find(l=>l.rel==='preview')?.href||'';
-    let thumb=asset;
-    if(type==='video'){
-      try{
-        const r=await fetch(entry.href);const files=await r.json();
-        asset=files.find(f=>typeof f==='string'&&/\.mp4(\?|$)/i.test(f))||files.find(f=>typeof f==='string'&&/\.webm(\?|$)/i.test(f))||'';
-        thumb=entry.links?.find(l=>l.render==='image')?.href||'';
-      }catch(e){asset='';}
-    }
-    return {type,title:d.title||'Media NASA',asset,thumb,page:d.nasa_id?'https://images.nasa.gov/details/'+encodeURIComponent(d.nasa_id):entry.href};
-  }));
-  lastItems=items.filter(x=>x&&x.asset);
-  render();statusEl.textContent=lastItems.length+' hasil ditemukan untuk “'+q+'”.';
-  if(!lastItems.length)statusEl.textContent='Belum ada media yang bisa ditampilkan. Coba kata lain.';
- }catch(e){results.innerHTML='<div class="empty">Tidak dapat terhubung ke koleksi media. Periksa internet lalu coba lagi.</div>';statusEl.textContent='Pencarian gagal.';}
-}
-form.addEventListener('submit',e=>{e.preventDefault();search();});
-filterButtons.forEach(b=>b.addEventListener('click',()=>{currentType=b.dataset.type;filterButtons.forEach(x=>x.classList.toggle('active',x===b));render();}));
 </script>
+
 </body>
 </html>
